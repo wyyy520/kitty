@@ -4,19 +4,9 @@ Install kitty, zsh, starship and JetBrainsMono Nerd Font in your Linux or macOS 
 On Windows, use a GUI-capable WSL Linux environment for kitty.
 Copy this directory to ${XDG_CONFIG_HOME:-$HOME/.config}/kitty in that environment.
 
-Append this line to ~/.zshrc after any existing prompt initialization.
+Kitty automatically loads the bundled Zsh configuration after your existing Zsh configuration. Starship and the bundled suggestions plugin start when kitty opens.
 
-```zsh
-source "${XDG_CONFIG_HOME:-$HOME/.config}/kitty/zshrc"
-```
-
-The bundled starship.toml uses Tokyo Night colors and a Powerline layout.
-Network access was unavailable during setup, so the published preset could not be verified.
-To install the exact preset using your installed Starship version, run this in zsh.
-
-```zsh
-starship preset tokyo-night -o "${XDG_CONFIG_HOME:-$HOME/.config}/kitty/starship.toml"
-```
+The bundled starship.toml uses the official Tokyo Night preset with an ASCII `>` prompt. Install a Nerd Font to display its symbols.
 
 Restart kitty to activate zsh and the font. Check font names with `kitty +list-fonts`.
 Ctrl+Shift+F5 reloads kitty configuration.
@@ -29,8 +19,6 @@ TOML and include paths were checked on Windows. Runtime validation requires kitt
 
 ## Kitty theme
 
-The active kitty theme is Catppuccin Mocha in `mocha.conf`.
-`current-theme.conf` selects it with `include mocha.conf`.
-To select Tokyo Night, change that line to `include tokyo-night.conf` and reload kitty.
-Starship uses the Tokyo Night configuration requested for the prompt.
-The Mocha file was assembled locally from the palette. Its upstream file could not be retrieved.
+The active kitty theme is Tokyo Night, selected by `current-theme.conf`. Window decorations are hidden.
+
+The bundled zsh-autosuggestions plugin suggests commands from history as you type. Press the right arrow at the end of the line to accept a suggestion. Tab completion remains available.

@@ -1,4 +1,4 @@
-# Source from ~/.zshrc after other prompt configuration.
+# Loaded automatically by kitty after the user Zsh configuration.
 [[ -o interactive ]] || return
 
 typeset -U path
@@ -20,8 +20,11 @@ bindkey '^R' history-incremental-search-backward
 bindkey -M viins '^[[A' up-line-or-history
 bindkey -M viins '^[[B' down-line-or-history
 if (( $+commands[starship] )); then
-    export STARSHIP_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/kitty/starship.toml"
+    export STARSHIP_CONFIG="${KITTY_CONFIG_DIRECTORY:-${XDG_CONFIG_HOME:-$HOME/.config}/kitty}/starship.toml"
     eval "$(starship init zsh)"
 else
     PROMPT='%F{blue}%~%f %# '
 fi
+
+# Fish-like suggestions from command history.
+source "${KITTY_CONFIG_DIRECTORY:-${XDG_CONFIG_HOME:-$HOME/.config}/kitty}/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
