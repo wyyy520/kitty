@@ -34,7 +34,7 @@ Kitty 默认从 `~/.config/kitty` 读取配置。把本目录里的文件和文�
 
 ```sh
 mkdir -p ~/.config/kitty
-cp -a basic.conf kitty.conf jetbrains-font.conf tokyo-night.conf vi-mode.conf starship.toml zshrc .zshenv .zprofile .zshrc plugins ~/.config/kitty/
+cp -a basic.conf kitty.conf jetbrains-font.conf tokyo-night.conf vi-mode.conf starship.toml zshrc .zshenv .zprofile .zshrc kitty.app.png plugins ~/.config/kitty/
 ```
 
 如果 `~/.config/kitty` 里已经有你自己的配置，先备份或手动合并，避免覆盖原文件。配置使用相对路径加载 `*.conf`，并从配置目录根部读取 `.zshenv`、`.zprofile`、`.zshrc` 和 `zshrc`，再从 `plugins/` 读取建议插件，因此不要只复制 `kitty.conf`。
