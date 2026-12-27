@@ -34,10 +34,10 @@ Kitty 默认从 `~/.config/kitty` 读取配置。把本目录里的文件和文�
 
 ```sh
 mkdir -p ~/.config/kitty
-cp -a basic.conf kitty.conf jetbrains-font.conf tokyo-night.conf vi-mode.conf starship.toml zshrc zsh plugins ~/.config/kitty/
+cp -a basic.conf kitty.conf jetbrains-font.conf tokyo-night.conf vi-mode.conf starship.toml zshrc .zshenv .zprofile .zshrc plugins ~/.config/kitty/
 ```
 
-如果 `~/.config/kitty` 里已经有你自己的配置，先备份或手动合并，避免覆盖原文件。配置使用相对路径加载 `*.conf`，并从 `zsh/` 与 `plugins/` 读取启动文件和插件，因此不要只复制 `kitty.conf`。
+如果 `~/.config/kitty` 里已经有你自己的配置，先备份或手动合并，避免覆盖原文件。配置使用相对路径加载 `*.conf`，并从配置目录根部读取 `.zshenv`、`.zprofile`、`.zshrc` 和 `zshrc`，再从 `plugins/` 读取建议插件，因此不要只复制 `kitty.conf`。
 
 完成后启动或重新打开 Kitty。Kitty 会启动 Zsh，Zsh 会读取原有的用户配置，再加载本目录附带的 Zsh 设置。原有的 `.zshrc`、`.zprofile` 和 `.zshenv` 会在存在时继续加载。
 
@@ -65,7 +65,7 @@ Zsh 命令行启用了 vi 编辑模式。按 `Esc` 进入命令模式，按 `i` 
 - `jetbrains-font.conf` 设置字体和字号。
 - `tokyo-night.conf` 设置 Kitty 的 Tokyo Night 配色。
 - `vi-mode.conf` 设置 Kitty 窗口、标签页和剪贴板快捷键。
-- `zsh/` 中的启动文件让 Kitty 加载此目录的 Zsh 配置，同时保留已有的用户配置。
+- `.zshenv`、`.zprofile` 和 `.zshrc` 位于配置目录根部。它们让 Kitty 加载此目录的 Zsh 配置，同时保留已有的用户配置。
 - `zshrc` 设置历史记录、vi 编辑模式、Starship 和自动建议。
 - `plugins/zsh-autosuggestions/` 是随配置附带的命令建议插件，不需要另外下载。
 - `starship.toml` 是 Starship 提示符配置。
@@ -76,4 +76,4 @@ Zsh 命令行启用了 vi 编辑模式。按 `Esc` 进入命令模式，按 `i` 
 - **字体显示成方框或提示找不到字体**：确认安装的是 JetBrainsMono Nerd Font，再用 `kitty +list-fonts` 检查名称，并核对 `jetbrains-font.conf` 的 `font_family`。
 - **没有 Starship 提示符**：确认 Starship 已安装，并运行 `starship --version`。Zsh 仍会启动，只是使用简单提示符。
 - **快捷键或配色没有变化**：确认配置文件都在 `~/.config/kitty`，然后重启 Kitty，或按 `Ctrl+Shift+F5` 重新加载配置。
-- **想恢复自己的 Zsh 配置**：Kitty 专用的 `ZDOTDIR` 设置只应用于由此 Kitty 配置启动的 Zsh。检查 `zsh/.zshenv`、`zsh/.zprofile` 和 `zsh/.zshrc` 是否能找到并加载原有用户启动文件。
+- **想恢复自己的 Zsh 配置**：Kitty 专用的 `ZDOTDIR` 设置只应用于由此 Kitty 配置启动的 Zsh。检查配置目录根部的 `.zshenv`、`.zprofile` 和 `.zshrc` 是否能找到并加载原有用户启动文件。
