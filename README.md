@@ -22,7 +22,9 @@ brew install --cask kitty
 brew install zsh starship
 ```
 
-在 Linux 或 macOS 上安装 **JetBrainsMono Nerd Font** 后，确认系统字体名称为 `JetBrainsMono Nerd Font`。也可以运行 `kitty +list-fonts` 查看 Kitty 能识别的字体名称。如果名称不同，请修改 `jetbrains-font.conf` 中的 `font_family`，让它与系统显示的名称一致。
+字体 ZIP 下载地址：https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
+
+下载并解压 ZIP，安装其中的字体文件，然后重启 Kitty。确认系统字体名称为 `JetBrainsMono Nerd Font`。也可以运行 `kitty +list-fonts` 查看 Kitty 能识别的字体名称。如果名称不同，请修改 `jetbrains-font.conf` 中的 `font_family`，让它与系统显示的名称一致。
 
 Windows 用户可以在启用了 WSLg 的 WSL Linux 环境中运行 Kitty。需要在该 Linux 环境里安装 Kitty、Zsh、Starship 和字体，并将本配置放进该环境的 Kitty 配置目录。普通 Windows 命令提示符或 PowerShell 不是这里所说的 Kitty 图形运行环境。
 
